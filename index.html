@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAREK GOLD — Fine Jewellery</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#1F1B16',
+            cream: '#F6F2EA',
+            'gold-muted': '#B08D57',
+            'gold-dark': '#8C6D3F',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================================
+       Apple iOS 26 Liquid Glass — Applied EXCLUSIVELY to Buttons & Pills
+       Combines SVG lens refraction + CSS mask-composite double specular rim
+       ===================================================================== */
+    .liquid-glass {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 9999px;
+      backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
+      -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
+      transform-origin: center;
+      transition:
+        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Razor-thin double specular rim border (top-left & bottom-right catch light) */
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(255, 255, 255, 0.22) 28%,
+        rgba(176, 141, 87, 0.14) 52%,
+        rgba(255, 255, 255, 0.24) 74%,
+        rgba(255, 255, 255, 0.92) 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    /* Cursor-following radial specular sheen (--mx / --my) */
+    .liquid-glass::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle 95px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.62),
+        rgba(176, 141, 87, 0.18) 45%,
+        transparent 75%
+      );
+      transition: opacity 0.25s ease;
+    }
+
+    .liquid-glass:hover::after,
+    .liquid-glass:active::after {
+      opacity: 1;
+    }
+
+    /* Light Ultra-Clear Liquid Glass Button (for white & cream surfaces) */
+    .liquid-glass-light {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(246, 242, 234, 0.44) 52%,
+        rgba(255, 255, 255, 0.66) 100%
+      );
+      color: #1F1B16;
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -2px 4px rgba(176, 141, 87, 0.18),
+        inset 0 0 0 1px rgba(31, 27, 22, 0.08),
+        0 10px 24px -10px rgba(31, 27, 22, 0.18),
+        0 2px 6px rgba(31, 27, 22, 0.06);
+    }
+
+    .liquid-glass-light:hover {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(246, 242, 234, 0.58) 52%,
+        rgba(255, 255, 255, 0.78) 100%
+      );
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        inset 0 1.5px 2.5px rgba(255, 255, 255, 1),
+        inset 0 -2px 5px rgba(176, 141, 87, 0.26),
+        inset 0 0 0 1px rgba(176, 141, 87, 0.34),
+        0 14px 30px -10px rgba(31, 27, 22, 0.22),
+        0 4px 10px rgba(176, 141, 87, 0.14);
+    }
+
+    /* Dark Espresso Liquid Glass Button (Primary CTA, Active Filter & Checkout) */
+    .liquid-glass-dark {
+      background: linear-gradient(
+        180deg,
+        rgba(56, 47, 36, 0.88) 0%,
+        rgba(31, 27, 22, 0.82) 52%,
+        rgba(64, 52, 38, 0.88) 100%
+      );
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
+        inset 0 -2px 5px rgba(176, 141, 87, 0.38),
+        0 14px 28px -8px rgba(31, 27, 22, 0.44),
+        0 3px 8px rgba(31, 27, 22, 0.2);
+    }
+
+    .liquid-glass-dark::before {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.14) 30%,
+        rgba(176, 141, 87, 0.26) 55%,
+        rgba(255, 255, 255, 0.16) 76%,
+        rgba(255, 255, 255, 0.72) 100%
+      );
+    }
+
+    .liquid-glass-dark::after {
+      background: radial-gradient(
+        circle 95px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.34),
+        rgba(176, 141, 87, 0.28) 45%,
+        transparent 75%
+      );
+    }
+
+    .liquid-glass-dark:hover {
+      background: linear-gradient(
+        180deg,
+        rgba(70, 58, 44, 0.92) 0%,
+        rgba(31, 27, 22, 0.86) 52%,
+        rgba(80, 65, 47, 0.92) 100%
+      );
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        inset 0 1.5px 2.5px rgba(255, 255, 255, 0.56),
+        inset 0 -2px 6px rgba(176, 141, 87, 0.48),
+        0 18px 34px -8px rgba(31, 27, 22, 0.5);
+    }
+
+    /* Subtle optical lens refraction layer powered by inline SVG filter */
+    .liquid-glass-refract {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      filter: url(#ios-liquid-glass);
+      opacity: 0.42;
+    }
+
+    /* Elastic iOS Spring Press Animation (scale + stretch/squish) */
+    .liquid-glass:active:not(:disabled) {
+      transform: scaleX(1.09) scaleY(0.9);
+      transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Liquid Press Ripple Wave */
+    .liquid-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(176, 141, 87, 0.28) 45%, transparent 72%);
+      animation: liquidRippleAnim 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes liquidRippleAnim {
+      to {
+        transform: translate(-50%, -50%) scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* Infinite Announcement Marquee (pauses on hover) */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Hero Entrance Animation */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: heroEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes heroEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll Reveal with Stagger */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product Filter Spring Fade */
+    .product-card-enter {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: productCardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--card-delay, 0ms);
+    }
+    @keyframes productCardIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Bag Counter Spring Bounce */
+    @keyframes bagPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.36); color: #B08D57; }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .bag-pop {
+      animation: bagPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll, .hero-reveal, .product-card-enter {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-espresso antialiased selection:bg-cream selection:text-espresso">
+
+  <!-- Hidden Inline SVG Filter for Authentic iOS 26 Liquid Glass Refraction -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ios-liquid-glass" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="12" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+        <feSpecularLighting in="softNoise" surfaceScale="3" specularConstant="0.75" specularExponent="22" lighting-color="#FFFFFF" result="specular">
+          <fePointLight x="80" y="-40" z="140" />
+        </feSpecularLighting>
+        <feComposite in="specular" in2="SourceAlpha" operator="in" result="clippedSpec" />
+        <feBlend in="refracted" in2="clippedSpec" mode="screen" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 1. Top Infinite Announcement Marquee Bar -->
+  <div class="marquee-wrap bg-espresso text-white text-[10px] sm:text-[11px] tracking-[0.22em] uppercase py-2.5 overflow-hidden font-light">
+    <div class="marquee-track">
+      <span class="px-8">NAREK GOLD &bull; A WORLD OF TIMELESS ELEGANCE &bull; COMPLIMENTARY GIFT WRAPPING &bull; YEREVAN</span>
+      <span class="px-8">NAREK GOLD &bull; A WORLD OF TIMELESS ELEGANCE &bull; COMPLIMENTARY GIFT WRAPPING &bull; YEREVAN</span>
+      <span class="px-8">NAREK GOLD &bull; A WORLD OF TIMELESS ELEGANCE &bull; COMPLIMENTARY GIFT WRAPPING &bull; YEREVAN</span>
+      <span class="px-8">NAREK GOLD &bull; A WORLD OF TIMELESS ELEGANCE &bull; COMPLIMENTARY GIFT WRAPPING &bull; YEREVAN</span>
+    </div>
+  </div>
+
+  <!-- 2. Clean Solid Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="font-serif text-xl sm:text-2xl tracking-[0.06em] leading-none flex items-center gap-1.5">
+        <span class="text-espresso font-medium">NAREK</span>
+        <span class="text-gold-muted font-normal">GOLD</span>
+      </a>
+
+      <!-- Right Navigation & Liquid Glass Bag Button -->
+      <div class="flex items-center gap-6 sm:gap-8">
+        <nav class="hidden md:flex items-center gap-7 text-xs tracking-[0.16em] uppercase text-espresso/75">
+          <a href="#collections" class="hover:text-espresso transition-colors">Collections</a>
+          <a href="#shop" class="hover:text-espresso transition-colors">Shop</a>
+          <a href="#story" class="hover:text-espresso transition-colors">Story</a>
+        </nav>
+
+        <button
+          id="open-bag-btn"
+          type="button"
+          class="liquid-glass liquid-glass-light text-[11px] sm:text-xs tracking-[0.16em] uppercase font-medium px-5 py-2.5 cursor-pointer flex items-center gap-1.5"
+          aria-label="Open shopping bag"
+        >
+          <span>BAG</span>
+          <span id="bag-count" class="tabular-nums inline-block">(0)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Editorial Hero Section on Warm Cream -->
+    <section class="bg-cream">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
+        <!-- Hero Image with Subtle Scroll Parallax -->
+        <div class="w-full h-[58vw] min-h-[280px] max-h-[540px] overflow-hidden rounded-2xl bg-espresso/5 mb-10 sm:mb-14">
+          <img
+            id="hero-parallax-img"
+            src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=85"
+            alt="Fine gold jewellery"
+            class="w-full h-[112%] -top-[6%] relative object-cover object-center will-change-transform"
+            onerror="this.onerror=null;this.src='https://placehold.co/1600x900/F6F2EA/1F1B16?text=NAREK+GOLD';"
+          />
+        </div>
+
+        <!-- Hero Editorial Copy -->
+        <div class="text-center md:text-left md:flex md:items-end md:justify-between md:gap-12">
+          <div class="max-w-2xl mx-auto md:mx-0">
+            <p class="hero-reveal text-[11px] sm:text-xs tracking-[0.26em] uppercase text-gold-muted font-medium mb-4" style="animation-delay: 80ms;">
+              THE ART OF GOLD
+            </p>
+            <h1 class="hero-reveal font-serif text-4xl sm:text-5xl lg:text-6xl text-espresso leading-[1.08] font-normal mb-5" style="animation-delay: 180ms;">
+              Elegance is <span class="italic font-normal">timeless.</span>
+            </h1>
+            <p class="hero-reveal text-espresso/75 text-sm sm:text-base leading-relaxed max-w-lg mx-auto md:mx-0 mb-8 md:mb-0" style="animation-delay: 280ms;">
+              Discover jewellery that tells your story. Beautiful details, precious moments and timeless golden elegance.
+            </p>
+          </div>
+          <div class="shrink-0 hero-reveal" style="animation-delay: 380ms;">
+            <a
+              href="#shop"
+              class="liquid-glass liquid-glass-dark inline-flex items-center justify-center gap-3 text-[11px] sm:text-xs tracking-[0.2em] uppercase px-8 py-4 cursor-pointer font-medium"
+            >
+              <span>DISCOVER THE COLLECTION</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Trust Highlights Row on White -->
+    <section class="bg-white border-b border-espresso/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-4 text-center">
+          <div class="reveal-on-scroll" style="--reveal-delay: 0ms;">
+            <h3 class="font-serif text-lg sm:text-xl text-espresso mb-1">Timeless design</h3>
+            <p class="text-xs sm:text-sm text-espresso/60 tracking-wide">Beyond trends</p>
+          </div>
+          <div class="reveal-on-scroll sm:border-x sm:border-espresso/10 sm:px-4" style="--reveal-delay: 100ms;">
+            <h3 class="font-serif text-lg sm:text-xl text-espresso mb-1">Made with care</h3>
+            <p class="text-xs sm:text-sm text-espresso/60 tracking-wide">Every detail matters</p>
+          </div>
+          <div class="reveal-on-scroll" style="--reveal-delay: 200ms;">
+            <h3 class="font-serif text-lg sm:text-xl text-espresso mb-1">Beautifully gifted</h3>
+            <p class="text-xs sm:text-sm text-espresso/60 tracking-wide">Moments to treasure</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Our Collections Section -->
+    <section id="collections" class="bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="text-center mb-10 sm:mb-14 reveal-on-scroll">
+          <p class="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-gold-muted font-medium mb-3">
+            FIND YOUR SIGNATURE
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-espresso font-normal mb-3">
+            Our Collections
+          </h2>
+          <p class="text-sm sm:text-base text-espresso/70">
+            Discover something extraordinary.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Rings -->
+          <div
+            role="button"
+            tabindex="0"
+            data-collection-filter="RINGS"
+            class="collection-card reveal-on-scroll group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream text-left cursor-pointer"
+            style="--reveal-delay: 0ms;"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85"
+              alt="Gold rings collection"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x750/F6F2EA/1F1B16?text=Rings';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/15 to-transparent"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6">
+              <span class="font-serif text-xl sm:text-2xl text-white tracking-wide">Rings</span>
+            </div>
+          </div>
+
+          <!-- Necklaces -->
+          <div
+            role="button"
+            tabindex="0"
+            data-collection-filter="NECKLACES"
+            class="collection-card reveal-on-scroll group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream text-left cursor-pointer"
+            style="--reveal-delay: 90ms;"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+              alt="Gold necklaces collection"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x750/F6F2EA/1F1B16?text=Necklaces';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/15 to-transparent"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6">
+              <span class="font-serif text-xl sm:text-2xl text-white tracking-wide">Necklaces</span>
+            </div>
+          </div>
+
+          <!-- Bracelets -->
+          <div
+            role="button"
+            tabindex="0"
+            data-collection-filter="BRACELETS"
+            class="collection-card reveal-on-scroll group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream text-left cursor-pointer"
+            style="--reveal-delay: 180ms;"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85"
+              alt="Gold bracelets collection"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x750/F6F2EA/1F1B16?text=Bracelets';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/15 to-transparent"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6">
+              <span class="font-serif text-xl sm:text-2xl text-white tracking-wide">Bracelets</span>
+            </div>
+          </div>
+
+          <!-- Earrings -->
+          <div
+            role="button"
+            tabindex="0"
+            data-collection-filter="EARRINGS"
+            class="collection-card reveal-on-scroll group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream text-left cursor-pointer"
+            style="--reveal-delay: 270ms;"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
+              alt="Gold earrings collection"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x750/F6F2EA/1F1B16?text=Earrings';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/15 to-transparent"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6">
+              <span class="font-serif text-xl sm:text-2xl text-white tracking-wide">Earrings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Selected Pieces / Shop Section -->
+    <section id="shop" class="bg-white border-t border-espresso/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="text-center mb-8 sm:mb-12 reveal-on-scroll">
+          <p class="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-gold-muted font-medium mb-3">
+            THE NAREK EDIT
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-espresso font-normal mb-3">
+            Selected Pieces
+          </h2>
+          <p class="text-sm sm:text-base text-espresso/70">
+            Jewellery for every moment.
+          </p>
+        </div>
+
+        <!-- Liquid Glass Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 sm:mb-12 reveal-on-scroll" role="tablist" aria-label="Filter jewellery by category">
+          <button type="button" data-filter="ALL" class="filter-btn liquid-glass liquid-glass-dark text-[11px] tracking-[0.18em] uppercase px-6 py-2.5 cursor-pointer font-medium">
+            ALL
+          </button>
+          <button type="button" data-filter="RINGS" class="filter-btn liquid-glass liquid-glass-light text-[11px] tracking-[0.18em] uppercase px-6 py-2.5 cursor-pointer font-medium">
+            RINGS
+          </button>
+          <button type="button" data-filter="NECKLACES" class="filter-btn liquid-glass liquid-glass-light text-[11px] tracking-[0.18em] uppercase px-6 py-2.5 cursor-pointer font-medium">
+            NECKLACES
+          </button>
+          <button type="button" data-filter="BRACELETS" class="filter-btn liquid-glass liquid-glass-light text-[11px] tracking-[0.18em] uppercase px-6 py-2.5 cursor-pointer font-medium">
+            BRACELETS
+          </button>
+          <button type="button" data-filter="EARRINGS" class="filter-btn liquid-glass liquid-glass-light text-[11px] tracking-[0.18em] uppercase px-6 py-2.5 cursor-pointer font-medium">
+            EARRINGS
+          </button>
+        </div>
+
+        <!-- Clean Solid Product Grid -->
+        <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Story Section on Warm Cream -->
+    <section id="story" class="bg-cream">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class="w-full aspect-[4/3] lg:aspect-[5/4] overflow-hidden rounded-2xl bg-espresso/5 reveal-on-scroll">
+            <img
+              src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1600&q=85"
+              alt="Gold and silver jewellery collection"
+              class="w-full h-full object-cover object-center"
+              onerror="this.onerror=null;this.src='https://placehold.co/1200x900/F6F2EA/1F1B16?text=NAREK+GOLD';"
+            />
+          </div>
+
+          <div class="max-w-xl reveal-on-scroll" style="--reveal-delay: 120ms;">
+            <p class="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-gold-muted font-medium mb-4">
+              THE MEANING BEHIND THE PIECE
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-espresso leading-[1.12] font-normal mb-5">
+              More than something you wear.
+            </h2>
+            <p class="text-espresso/75 text-sm sm:text-base leading-relaxed">
+              Jewellery is a memory, a feeling and a story that stays with you. Crafted in Yerevan with quiet precision and enduring warmth, every piece in the Narek Gold collection is designed to be worn today and treasured for generations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Solid Dark Espresso Footer -->
+  <footer class="bg-espresso text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-16 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+      <div>
+        <div class="font-serif text-2xl sm:text-3xl tracking-[0.06em] mb-3">
+          <span class="text-white">NAREK</span>
+          <span class="text-gold-muted ml-1.5">GOLD</span>
+        </div>
+        <p class="text-white/75 text-sm mb-2">
+          Jewellery for the moments that matter.
+        </p>
+        <a href="mailto:hello@narekgold.com" class="text-gold-muted hover:text-white text-sm transition-colors">
+          hello@narekgold.com
+        </a>
+      </div>
+
+      <div class="text-xs tracking-[0.14em] uppercase text-white/55">
+        &copy; 2026 NAREK GOLD
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. Slide-over Clean White Shopping Bag Drawer -->
+  <div id="bag-overlay" class="fixed inset-0 z-50 bg-espresso/40 opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+
+  <aside
+    id="bag-drawer"
+    class="bg-white border-l border-espresso/10 shadow-2xl fixed top-0 right-0 z-50 h-full w-full max-w-md transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col"
+    aria-label="Shopping Bag"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-espresso/10 flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-espresso">Your Bag</h2>
+      <button
+        id="close-bag-btn"
+        type="button"
+        class="liquid-glass liquid-glass-light w-10 h-10 flex items-center justify-center text-espresso text-xl leading-none cursor-pointer"
+        aria-label="Close shopping bag"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Drawer Items -->
+    <div id="bag-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4 bg-white">
+      <!-- Empty or item list rendered by JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="px-6 py-5 border-t border-espresso/10 bg-cream">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs tracking-[0.18em] uppercase text-espresso/75 font-medium">Subtotal</span>
+        <span id="bag-total" class="font-serif text-xl text-espresso tabular-nums">0 &#1423;</span>
+      </div>
+      <button
+        id="checkout-btn"
+        type="button"
+        class="liquid-glass liquid-glass-dark w-full text-xs tracking-[0.2em] uppercase py-4 cursor-pointer font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+        disabled
+      >
+        CHECKOUT
+      </button>
+      <p id="checkout-message" class="hidden mt-3 text-center text-xs text-gold-dark font-medium tracking-wide">
+        Thank you! Your order request has been received. We will contact you shortly.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Floating Toast Notification -->
+  <div
+    id="toast"
+    class="bg-espresso text-white fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 z-50 rounded-full text-xs tracking-[0.14em] uppercase px-7 py-3.5 shadow-xl opacity-0 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] whitespace-nowrap"
+  >
+    Added to bag
+  </div>
+
+  <script>
+    // Product Catalog (Prices in Armenian Drams)
+    const products = [
+      {
+        id: 1,
+        name: 'Gold Ring',
+        category: 'RINGS',
+        price: 185000,
+        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 2,
+        name: 'Gold Necklace',
+        category: 'NECKLACES',
+        price: 245000,
+        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 3,
+        name: 'Diamond Solitaire Ring',
+        category: 'RINGS',
+        price: 320000,
+        image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 4,
+        name: 'Gold Chain Bracelet',
+        category: 'BRACELETS',
+        price: 195000,
+        image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 5,
+        name: 'Pearl Drop Earrings',
+        category: 'EARRINGS',
+        price: 145000,
+        image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 6,
+        name: 'Layered Pendant Necklace',
+        category: 'NECKLACES',
+        price: 275000,
+        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 7,
+        name: 'Sculpted Gold Bangle',
+        category: 'BRACELETS',
+        price: 210000,
+        image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 8,
+        name: 'Minimalist Gold Hoops',
+        category: 'EARRINGS',
+        price: 125000,
+        image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // State
+    let activeFilter = 'ALL';
+    let cart = [];
+
+    // DOM Elements
+    const productGrid = document.getElementById('product-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const collectionCards = document.querySelectorAll('.collection-card');
+    const bagCountEl = document.getElementById('bag-count');
+    const bagOverlay = document.getElementById('bag-overlay');
+    const bagDrawer = document.getElementById('bag-drawer');
+    const openBagBtn = document.getElementById('open-bag-btn');
+    const closeBagBtn = document.getElementById('close-bag-btn');
+    const bagItemsContainer = document.getElementById('bag-items-container');
+    const bagTotalEl = document.getElementById('bag-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const checkoutMessage = document.getElementById('checkout-message');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+
+    // Format price in Armenian Drams
+    function formatPrice(amount) {
+      return amount.toLocaleString('en-US') + ' \u058F';
+    }
+
+    // Show Toast Notification
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2200);
+    }
+
+    // Render Product Grid (Clean solid cards, Liquid Glass button ONLY)
+    function renderProducts() {
+      const filtered = activeFilter === 'ALL'
+        ? products
+        : products.filter(p => p.category === activeFilter);
+
+      productGrid.innerHTML = filtered.map((product, index) => `
+        <article class="bg-white group flex flex-col product-card-enter" style="--card-delay: ${index * 60}ms;">
+          <div class="w-full aspect-[4/5] overflow-hidden rounded-xl bg-cream mb-4">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x750/F6F2EA/1F1B16?text=${encodeURIComponent(product.name)}';"
+            />
+          </div>
+          <div class="flex flex-col flex-1">
+            <p class="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-gold-muted font-medium mb-1">
+              ${product.category}
+            </p>
+            <h3 class="font-serif text-base sm:text-lg text-espresso leading-snug mb-1">
+              ${product.name}
+            </h3>
+            <p class="text-sm sm:text-[15px] font-medium text-espresso tabular-nums mb-4">
+              ${formatPrice(product.price)}
+            </p>
+            <button
+              type="button"
+              onclick="addToCart(${product.id})"
+              class="liquid-glass liquid-glass-light mt-auto w-full text-[10px] sm:text-[11px] tracking-[0.18em] uppercase font-medium py-3 cursor-pointer"
+            >
+              ADD TO BAG +
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Update Active Filter Pill
+    function setFilter(category) {
+      activeFilter = category;
+      filterButtons.forEach(btn => {
+        const isActive = btn.dataset.filter === category;
+        if (isActive) {
+          btn.classList.add('liquid-glass-dark');
+          btn.classList.remove('liquid-glass-light');
+        } else {
+          btn.classList.remove('liquid-glass-dark');
+          btn.classList.add('liquid-glass-light');
+        }
+      });
+      renderProducts();
+    }
+
+    // Filter Button Events
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+    });
+
+    // Collection Card Click / Keyboard Events
+    collectionCards.forEach(card => {
+      const handleSelect = () => {
+        setFilter(card.dataset.collectionFilter);
+        document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+      };
+      card.addEventListener('click', handleSelect);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleSelect();
+        }
+      });
+    });
+
+    // Cart Functions
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      checkoutMessage.classList.add('hidden');
+      updateCartUI();
+
+      // Spring badge bounce
+      bagCountEl.classList.remove('bag-pop');
+      void bagCountEl.offsetWidth;
+      bagCountEl.classList.add('bag-pop');
+
+      showToast(`${product.name} added to bag`);
+    }
+
+    function updateQuantity(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      bagCountEl.textContent = `(${totalCount})`;
+      bagTotalEl.textContent = formatPrice(totalPrice);
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        bagItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <p class="font-serif text-xl text-espresso mb-2">Your bag is empty</p>
+            <p class="text-sm text-espresso/60 mb-6">Explore our timeless gold pieces.</p>
+            <button
+              type="button"
+              onclick="closeBag()"
+              class="liquid-glass liquid-glass-light text-xs tracking-[0.18em] uppercase px-6 py-3 cursor-pointer font-medium"
+            >
+              Continue Shopping
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      bagItemsContainer.innerHTML = cart.map(item => `
+        <div class="flex gap-4 pb-4 border-b border-espresso/10">
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            class="w-20 h-24 object-cover bg-cream rounded-lg shrink-0"
+            onerror="this.onerror=null;this.src='https://placehold.co/160x192/F6F2EA/1F1B16?text=Gold';"
+          />
+          <div class="flex-1 flex flex-col justify-between">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <p class="text-[10px] tracking-[0.18em] uppercase text-gold-muted font-medium">${item.category}</p>
+                <h4 class="font-serif text-base text-espresso leading-snug">${item.name}</h4>
+              </div>
+              <button
+                type="button"
+                onclick="removeFromCart(${item.id})"
+                class="liquid-glass liquid-glass-light w-8 h-8 flex items-center justify-center text-espresso text-base leading-none cursor-pointer shrink-0"
+                aria-label="Remove ${item.name}"
+              >
+                &times;
+              </button>
+            </div>
+            <div class="flex items-center justify-between mt-3">
+              <div class="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="updateQuantity(${item.id}, -1)"
+                  class="liquid-glass liquid-glass-light w-8 h-8 flex items-center justify-center text-espresso cursor-pointer"
+                  aria-label="Decrease quantity"
+                >&minus;</button>
+                <span class="px-2 text-xs font-medium tabular-nums text-espresso">${item.quantity}</span>
+                <button
+                  type="button"
+                  onclick="updateQuantity(${item.id}, 1)"
+                  class="liquid-glass liquid-glass-light w-8 h-8 flex items-center justify-center text-espresso cursor-pointer"
+                  aria-label="Increase quantity"
+                >+</button>
+              </div>
+              <span class="text-sm font-medium text-espresso tabular-nums">
+                ${formatPrice(item.price * item.quantity)}
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Open / Close Bag Drawer
+    function openBag() {
+      bagOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      bagOverlay.classList.add('opacity-100');
+      bagDrawer.classList.remove('translate-x-full');
+      bagDrawer.classList.add('translate-x-0');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBag() {
+      bagOverlay.classList.remove('opacity-100');
+      bagOverlay.classList.add('opacity-0', 'pointer-events-none');
+      bagDrawer.classList.remove('translate-x-0');
+      bagDrawer.classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    openBagBtn.addEventListener('click', openBag);
+    closeBagBtn.addEventListener('click', closeBag);
+    bagOverlay.addEventListener('click', closeBag);
+
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart = [];
+      updateCartUI();
+      checkoutMessage.classList.remove('hidden');
+    });
+
+    // Initialize
+    renderProducts();
+    updateCartUI();
+
+    // Liquid Glass: Cursor-following Specular Sheen (delegated for all buttons)
+    document.addEventListener('pointermove', (e) => {
+      const btn = e.target.closest('.liquid-glass');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      btn.style.setProperty('--mx', `${x}%`);
+      btn.style.setProperty('--my', `${y}%`);
+    });
+
+    // Liquid Glass: Elastic Press Ripple Wave
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('.liquid-glass');
+      if (!btn || btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      ripple.className = 'liquid-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left}px`;
+      ripple.style.top = `${e.clientY - rect.top}px`;
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+
+    // Scroll Reveal with IntersectionObserver
+    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Subtle Scroll-linked Hero Parallax
+    const heroImg = document.getElementById('hero-parallax-img');
+    if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y < 900) {
+          heroImg.style.transform = `translate3d(0, ${y * 0.1}px, 0)`;
+        }
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
